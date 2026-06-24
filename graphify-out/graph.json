@@ -1,0 +1,822 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {
+    "hyperedges": [
+      {
+        "id": "file_transfer_flow",
+        "label": "End-to-End File Transfer Flow",
+        "nodes": [
+          "dropzero_readme_direct_connection",
+          "dropzero_readme_encryption",
+          "dropzero_readme_file_transfer",
+          "dropzero_readme_transfer_progress",
+          "dropzero_readme_no_central_storage"
+        ],
+        "relation": "participate_in",
+        "confidence": "EXTRACTED",
+        "confidence_score": 1.0,
+        "source_file": "README.md"
+      },
+      {
+        "id": "room_lifecycle_events",
+        "label": "Room Lifecycle Events",
+        "nodes": [
+          "dropzero_readme_room",
+          "dropzero_readme_join_leave_events",
+          "dropzero_readme_room_expiration",
+          "dropzero_readme_inactivity_timeout"
+        ],
+        "relation": "participate_in",
+        "confidence": "EXTRACTED",
+        "confidence_score": 1.0,
+        "source_file": "README.md"
+      },
+      {
+        "id": "room_join_mechanism",
+        "label": "Room Creation and Join Mechanism",
+        "nodes": [
+          "dropzero_readme_room_identifier",
+          "dropzero_readme_qr_code",
+          "dropzero_readme_share_link",
+          "dropzero_readme_participant"
+        ],
+        "relation": "participate_in",
+        "confidence": "EXTRACTED",
+        "confidence_score": 1.0,
+        "source_file": "README.md"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "label": "settings.json",
+      "file_type": "code",
+      "source_file": ".claude/settings.json",
+      "source_location": "L1",
+      "id": "claude_settings_json",
+      "community": 5,
+      "norm_label": "settings.json"
+    },
+    {
+      "label": "hooks",
+      "file_type": "code",
+      "source_file": ".claude/settings.json",
+      "source_location": "L2",
+      "id": "claude_settings_hooks",
+      "community": 5,
+      "norm_label": "hooks"
+    },
+    {
+      "label": "PreToolUse",
+      "file_type": "code",
+      "source_file": ".claude/settings.json",
+      "source_location": "L3",
+      "id": "claude_settings_hooks_pretooluse",
+      "community": 5,
+      "norm_label": "pretooluse"
+    },
+    {
+      "label": "dropzero P2P File Sharing App",
+      "file_type": "concept",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "dropzero_readme_dropzero_app",
+      "community": 3,
+      "norm_label": "dropzero p2p file sharing app"
+    },
+    {
+      "label": "Room",
+      "file_type": "concept",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "dropzero_readme_room",
+      "community": 1,
+      "norm_label": "room"
+    },
+    {
+      "label": "Participant / Peer",
+      "file_type": "concept",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "dropzero_readme_participant",
+      "community": 1,
+      "norm_label": "participant / peer"
+    },
+    {
+      "label": "Unique Room Identifier",
+      "file_type": "concept",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "dropzero_readme_room_identifier",
+      "community": 1,
+      "norm_label": "unique room identifier"
+    },
+    {
+      "label": "Room QR Code",
+      "file_type": "concept",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "dropzero_readme_qr_code",
+      "community": 1,
+      "norm_label": "room qr code"
+    },
+    {
+      "label": "Share Link",
+      "file_type": "concept",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "dropzero_readme_share_link",
+      "community": 1,
+      "norm_label": "share link"
+    },
+    {
+      "label": "File Transfer",
+      "file_type": "concept",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "dropzero_readme_file_transfer",
+      "community": 0,
+      "norm_label": "file transfer"
+    },
+    {
+      "label": "Encrypted Transfer",
+      "file_type": "concept",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "dropzero_readme_encryption",
+      "community": 3,
+      "norm_label": "encrypted transfer"
+    },
+    {
+      "label": "Direct Peer Connection",
+      "file_type": "concept",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "dropzero_readme_direct_connection",
+      "community": 0,
+      "norm_label": "direct peer connection"
+    },
+    {
+      "label": "Room Expiration",
+      "file_type": "concept",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "dropzero_readme_room_expiration",
+      "community": 4,
+      "norm_label": "room expiration"
+    },
+    {
+      "label": "Inactivity Timeout",
+      "file_type": "concept",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "dropzero_readme_inactivity_timeout",
+      "community": 2,
+      "norm_label": "inactivity timeout"
+    },
+    {
+      "label": "Room-Scoped Presence / Online Status",
+      "file_type": "concept",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "dropzero_readme_presence",
+      "community": 4,
+      "norm_label": "room-scoped presence / online status"
+    },
+    {
+      "label": "Participant Join/Leave Events",
+      "file_type": "concept",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "dropzero_readme_join_leave_events",
+      "community": 4,
+      "norm_label": "participant join/leave events"
+    },
+    {
+      "label": "No Central File Storage",
+      "file_type": "rationale",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "dropzero_readme_no_central_storage",
+      "community": 2,
+      "norm_label": "no central file storage"
+    },
+    {
+      "label": "No User Accounts / No Permanent Identity",
+      "file_type": "rationale",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "dropzero_readme_no_accounts",
+      "community": 2,
+      "norm_label": "no user accounts / no permanent identity"
+    },
+    {
+      "label": "Temporary Collaboration Primitive",
+      "file_type": "rationale",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "dropzero_readme_temporary_collaboration",
+      "community": 1,
+      "norm_label": "temporary collaboration primitive"
+    },
+    {
+      "label": "Security & Privacy Model",
+      "file_type": "rationale",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "dropzero_readme_security_model",
+      "community": 3,
+      "norm_label": "security & privacy model"
+    },
+    {
+      "label": "Real-Time Transfer Progress",
+      "file_type": "concept",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "dropzero_readme_transfer_progress",
+      "community": 0,
+      "norm_label": "real-time transfer progress"
+    },
+    {
+      "label": "Transfer Interruption and Resume",
+      "file_type": "concept",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "dropzero_readme_transfer_resume",
+      "community": 0,
+      "norm_label": "transfer interruption and resume"
+    },
+    {
+      "label": "Parallel / Multiple File Transfers",
+      "file_type": "concept",
+      "source_file": "README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "dropzero_readme_parallel_transfers",
+      "community": 0,
+      "norm_label": "parallel / multiple file transfers"
+    },
+    {
+      "label": "Signaling / Coordination Layer",
+      "file_type": "rationale",
+      "source_file": "CLAUDE.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "dropzero_claude_signaling_layer",
+      "community": 2,
+      "norm_label": "signaling / coordination layer"
+    },
+    {
+      "label": "NAT Traversal",
+      "file_type": "concept",
+      "source_file": "CLAUDE.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "dropzero_claude_nat_traversal",
+      "community": 0,
+      "norm_label": "nat traversal"
+    },
+    {
+      "label": "Anti-Requirements (What It Is Not)",
+      "file_type": "rationale",
+      "source_file": "CLAUDE.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "dropzero_claude_anti_requirements",
+      "community": 2,
+      "norm_label": "anti-requirements (what it is not)"
+    },
+    {
+      "label": "Room Lifecycle Management",
+      "file_type": "rationale",
+      "source_file": "CLAUDE.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "dropzero_claude_room_lifecycle",
+      "community": 4,
+      "norm_label": "room lifecycle management"
+    },
+    {
+      "label": "graphify PreToolUse Bash Hook",
+      "file_type": "concept",
+      "source_file": ".claude/settings.json",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "dropzero_settings_graphify_hook",
+      "community": 3,
+      "norm_label": "graphify pretooluse bash hook"
+    }
+  ],
+  "links": [
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".claude/settings.json",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "claude_settings_json",
+      "target": "claude_settings_hooks",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".claude/settings.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "claude_settings_hooks",
+      "target": "claude_settings_hooks_pretooluse",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_readme_dropzero_app",
+      "target": "dropzero_readme_room"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_readme_no_accounts",
+      "target": "dropzero_readme_dropzero_app"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_readme_security_model",
+      "target": "dropzero_readme_dropzero_app"
+    },
+    {
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.65,
+      "source_file": ".claude/settings.json",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_settings_graphify_hook",
+      "target": "dropzero_readme_dropzero_app"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CLAUDE.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_claude_signaling_layer",
+      "target": "dropzero_readme_room"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_readme_presence",
+      "target": "dropzero_readme_room"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_readme_room",
+      "target": "dropzero_readme_participant"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_readme_room",
+      "target": "dropzero_readme_qr_code"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_readme_room",
+      "target": "dropzero_readme_room_expiration"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_readme_room",
+      "target": "dropzero_readme_room_identifier"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_readme_room",
+      "target": "dropzero_readme_share_link"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_readme_temporary_collaboration",
+      "target": "dropzero_readme_room"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_readme_participant",
+      "target": "dropzero_readme_direct_connection"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_readme_participant",
+      "target": "dropzero_readme_qr_code"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_readme_participant",
+      "target": "dropzero_readme_share_link"
+    },
+    {
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_readme_qr_code",
+      "target": "dropzero_readme_room_identifier"
+    },
+    {
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_readme_share_link",
+      "target": "dropzero_readme_room_identifier"
+    },
+    {
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_readme_qr_code",
+      "target": "dropzero_readme_share_link"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_readme_file_transfer",
+      "target": "dropzero_readme_direct_connection"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_readme_file_transfer",
+      "target": "dropzero_readme_encryption"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_readme_file_transfer",
+      "target": "dropzero_readme_parallel_transfers"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_readme_file_transfer",
+      "target": "dropzero_readme_transfer_progress"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_readme_file_transfer",
+      "target": "dropzero_readme_transfer_resume"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_readme_no_central_storage",
+      "target": "dropzero_readme_file_transfer"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_readme_encryption",
+      "target": "dropzero_readme_security_model"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CLAUDE.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_claude_nat_traversal",
+      "target": "dropzero_readme_direct_connection"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CLAUDE.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_claude_room_lifecycle",
+      "target": "dropzero_readme_room_expiration"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_readme_room_expiration",
+      "target": "dropzero_readme_inactivity_timeout"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_readme_room_expiration",
+      "target": "dropzero_readme_join_leave_events"
+    },
+    {
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.65,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_readme_inactivity_timeout",
+      "target": "dropzero_readme_no_central_storage"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_readme_presence",
+      "target": "dropzero_readme_join_leave_events"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CLAUDE.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_claude_room_lifecycle",
+      "target": "dropzero_readme_join_leave_events"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CLAUDE.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_claude_anti_requirements",
+      "target": "dropzero_readme_no_central_storage"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CLAUDE.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_claude_signaling_layer",
+      "target": "dropzero_readme_no_central_storage"
+    },
+    {
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CLAUDE.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "dropzero_claude_anti_requirements",
+      "target": "dropzero_readme_no_accounts"
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "file_transfer_flow",
+      "label": "End-to-End File Transfer Flow",
+      "nodes": [
+        "dropzero_readme_direct_connection",
+        "dropzero_readme_encryption",
+        "dropzero_readme_file_transfer",
+        "dropzero_readme_transfer_progress",
+        "dropzero_readme_no_central_storage"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md"
+    },
+    {
+      "id": "room_lifecycle_events",
+      "label": "Room Lifecycle Events",
+      "nodes": [
+        "dropzero_readme_room",
+        "dropzero_readme_join_leave_events",
+        "dropzero_readme_room_expiration",
+        "dropzero_readme_inactivity_timeout"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md"
+    },
+    {
+      "id": "room_join_mechanism",
+      "label": "Room Creation and Join Mechanism",
+      "nodes": [
+        "dropzero_readme_room_identifier",
+        "dropzero_readme_qr_code",
+        "dropzero_readme_share_link",
+        "dropzero_readme_participant"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md"
+    }
+  ]
+}

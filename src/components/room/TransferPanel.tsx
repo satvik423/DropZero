@@ -45,9 +45,9 @@ export function TransferPanel({
   const totalStaged = staged.reduce((sum, f) => sum + f.size, 0);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {/* Drop zone */}
-      <section className="card rounded-2xl p-5">
+      <section className="card rounded-xl p-5">
         <div
           onDragOver={(e) => {
             e.preventDefault();
@@ -60,23 +60,25 @@ export function TransferPanel({
             addFiles(e.dataTransfer.files);
           }}
           onClick={() => inputRef.current?.click()}
-          className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-10 text-center transition-colors ${
+          className={`flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed px-6 py-12 text-center transition-colors ${
             dragging
-              ? "border-brand-400 bg-brand-500/10"
-              : "border-white/15 hover:border-white/25 hover:bg-white/[0.02]"
+              ? "border-neutral-900 bg-neutral-50"
+              : "border-neutral-300 hover:border-neutral-400 hover:bg-neutral-50"
           }`}
         >
-          <span className="grid h-12 w-12 place-items-center rounded-xl bg-brand-500/15 text-brand-300">
+          <span className="grid h-12 w-12 place-items-center rounded-lg border border-neutral-200 bg-neutral-100 text-neutral-900">
             <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
               <path d="M17 8 12 3 7 8" />
               <path d="M12 3v12" />
             </svg>
           </span>
-          <p className="mt-3 text-sm font-medium text-zinc-200">
-            Drop files here or <span className="text-brand-300">browse</span>
+          <p className="mt-3 text-sm font-medium text-neutral-900">
+            Drop files here or <span className="underline underline-offset-2">browse</span>
           </p>
-          <p className="mt-1 text-xs text-zinc-500">Any type, any size — sent directly</p>
+          <p className="label mt-1.5 normal-case tracking-normal text-neutral-400">
+            Any type, any size — sent directly
+          </p>
           <input
             ref={inputRef}
             type="file"
@@ -91,20 +93,20 @@ export function TransferPanel({
 
         {/* Staged files */}
         {staged.length > 0 && (
-          <div className="mt-4 space-y-2">
+          <div className="mt-4 space-y-3">
             <ul className="max-h-44 space-y-1.5 overflow-y-auto pr-1">
               {staged.map((f, i) => (
                 <li
                   key={`${f.name}-${i}`}
-                  className="flex items-center gap-2 rounded-lg bg-white/[0.04] px-3 py-2"
+                  className="flex items-center gap-2 rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-2"
                 >
-                  <span className="truncate text-sm text-zinc-200">{f.name}</span>
-                  <span className="ml-auto shrink-0 text-xs text-zinc-500">
+                  <span className="truncate text-sm text-neutral-800">{f.name}</span>
+                  <span className="ml-auto shrink-0 font-mono text-xs text-neutral-400">
                     {formatBytes(f.size)}
                   </span>
                   <button
                     onClick={() => removeStaged(i)}
-                    className="shrink-0 text-zinc-500 transition-colors hover:text-rose-400"
+                    className="shrink-0 text-neutral-400 transition-colors hover:text-red-600"
                     aria-label={`Remove ${f.name}`}
                   >
                     <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
@@ -120,7 +122,7 @@ export function TransferPanel({
               <select
                 value={target}
                 onChange={(e) => setTarget(e.target.value)}
-                className="h-10 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-sm text-zinc-200 focus:border-brand-400/50 focus:outline-none"
+                className="h-10 rounded-lg border border-neutral-300 bg-white px-3 text-sm text-neutral-800 focus:border-neutral-900 focus:outline-none"
               >
                 <option value="all">Everyone ({readyPeers.length})</option>
                 {readyPeers.map((p) => (
@@ -129,7 +131,7 @@ export function TransferPanel({
                   </option>
                 ))}
               </select>
-              <Button onClick={send} disabled={!canSend} className="flex-1">
+              <Button onClick={send} disabled={!canSend} className="flex-1 uppercase">
                 Send {staged.length} file{staged.length > 1 ? "s" : ""} · {formatBytes(totalStaged)}
               </Button>
               <Button variant="ghost" onClick={() => setStaged([])}>
@@ -137,7 +139,7 @@ export function TransferPanel({
               </Button>
             </div>
             {!canSend && readyPeers.length === 0 && (
-              <p className="text-center text-xs text-amber-400/80">
+              <p className="text-center text-xs text-amber-600">
                 Waiting for someone to connect before you can send.
               </p>
             )}
@@ -164,17 +166,17 @@ function TransferList({
   items: Transfer[];
 }) {
   return (
-    <section className="card rounded-2xl p-5">
+    <section className="card rounded-xl p-5">
       <div className="flex items-center justify-between">
-        <h2 className="text-sm font-semibold text-white">{title}</h2>
+        <h2 className="label text-neutral-950">{title}</h2>
         {items.length > 0 && (
-          <span className="rounded-full bg-white/[0.06] px-2 py-0.5 text-xs text-zinc-300">
+          <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-xs font-medium text-neutral-600">
             {items.length}
           </span>
         )}
       </div>
       {items.length === 0 ? (
-        <p className="mt-3 rounded-xl border border-dashed border-white/10 px-3 py-5 text-center text-xs text-zinc-500">
+        <p className="mt-3 rounded-lg border border-dashed border-neutral-200 px-3 py-5 text-center text-xs text-neutral-400">
           {emptyHint}
         </p>
       ) : (

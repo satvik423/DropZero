@@ -8,25 +8,23 @@ import { genRoomCode } from "@/lib/utils";
 
 const STEPS = [
   {
+    n: "01",
     title: "Create a room",
     body: "Spin up a temporary room in one click. You get a share link and a QR code instantly.",
   },
   {
-    title: "Share QR or link",
+    n: "02",
+    title: "Scan or join",
     body: "Send the link or let people scan the code. Anyone with it can join — no account needed.",
   },
   {
+    n: "03",
     title: "Send directly",
-    body: "Drop files and they stream device-to-device over an encrypted connection. Nothing is stored.",
+    body: "Drop files and they stream device-to-device, encrypted. Nothing is ever stored.",
   },
 ];
 
-const FEATURES = [
-  "No accounts",
-  "Encrypted (DTLS) transfers",
-  "No cloud storage",
-  "Any file type & size",
-];
+const FEATURES = ["No accounts", "Encrypted transfers", "No cloud storage", "Any file, any size"];
 
 export function Landing() {
   const router = useRouter();
@@ -44,45 +42,45 @@ export function Landing() {
 
   return (
     <div className="mx-auto flex min-h-screen max-w-5xl flex-col px-5">
-      <header className="flex items-center justify-between py-6">
+      <header className="flex items-center justify-between border-b border-neutral-200 py-5">
         <Logo />
         <a
           href="https://github.com"
           target="_blank"
           rel="noreferrer"
-          className="text-sm text-zinc-400 transition-colors hover:text-white"
+          className="label transition-colors hover:text-neutral-950"
         >
           Open source
         </a>
       </header>
 
-      <main className="flex flex-1 flex-col items-center justify-center py-12 text-center">
-        <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-zinc-300">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+      <main className="bg-dots flex flex-1 flex-col items-center justify-center py-20 text-center">
+        <span className="label mb-7 inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3.5 py-2">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
           Peer-to-peer · nothing touches a server
         </span>
 
-        <h1 className="max-w-3xl text-balance text-4xl font-semibold leading-[1.1] tracking-tight text-white sm:text-6xl">
-          Send files <span className="text-gradient">directly.</span>
+        <h1 className="max-w-3xl text-balance text-5xl font-extrabold uppercase leading-[0.95] tracking-tight text-neutral-950 sm:text-7xl">
+          Send files
           <br />
-          Private by design.
+          directly.
         </h1>
 
-        <p className="mt-6 max-w-xl text-pretty text-base text-zinc-400 sm:text-lg">
+        <p className="mt-7 max-w-xl text-pretty text-base leading-relaxed text-neutral-500 sm:text-lg">
           dropzero connects two browsers and streams your files straight between
           them through a temporary room. No uploads, no accounts, no trace left
           behind.
         </p>
 
         <div className="mt-10 flex w-full max-w-md flex-col items-center gap-4">
-          <Button size="lg" className="w-full sm:w-auto sm:px-10" onClick={createRoom}>
+          <Button size="lg" className="w-full uppercase sm:w-auto sm:px-12" onClick={createRoom}>
             Create a room
           </Button>
 
-          <div className="flex w-full items-center gap-3 text-xs text-zinc-600">
-            <span className="h-px flex-1 bg-white/10" />
+          <div className="label flex w-full items-center gap-3 text-neutral-400">
+            <span className="h-px flex-1 bg-neutral-200" />
             or join one
-            <span className="h-px flex-1 bg-white/10" />
+            <span className="h-px flex-1 bg-neutral-200" />
           </div>
 
           <form onSubmit={joinRoom} className="flex w-full gap-2">
@@ -93,7 +91,7 @@ export function Landing() {
               autoCapitalize="none"
               autoCorrect="off"
               spellCheck={false}
-              className="h-11 flex-1 rounded-xl border border-white/10 bg-white/[0.04] px-4 text-sm text-white placeholder:text-zinc-500 focus:border-brand-400/50 focus:outline-none focus:ring-2 focus:ring-brand-400/30"
+              className="h-12 flex-1 rounded-lg border border-neutral-300 bg-white px-4 font-mono text-sm text-neutral-900 placeholder:font-sans placeholder:text-neutral-400 focus:border-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900/15"
             />
             <Button type="submit" variant="secondary" size="lg" disabled={!code.trim()}>
               Join
@@ -101,10 +99,10 @@ export function Landing() {
           </form>
         </div>
 
-        <ul className="mt-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-zinc-500">
+        <ul className="mt-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
           {FEATURES.map((f) => (
-            <li key={f} className="inline-flex items-center gap-1.5">
-              <svg viewBox="0 0 24 24" className="h-4 w-4 text-brand-400" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <li key={f} className="label inline-flex items-center gap-1.5 text-neutral-600">
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-neutral-950" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <path d="M20 6 9 17l-5-5" />
               </svg>
               {f}
@@ -113,19 +111,22 @@ export function Landing() {
         </ul>
       </main>
 
-      <section className="grid gap-4 pb-16 sm:grid-cols-3">
+      <section className="grid border-y border-neutral-200 sm:grid-cols-3">
         {STEPS.map((step, i) => (
-          <div key={step.title} className="card rounded-2xl p-5 text-left">
-            <div className="mb-3 grid h-8 w-8 place-items-center rounded-lg bg-brand-500/15 text-sm font-semibold text-brand-300">
-              {i + 1}
-            </div>
-            <h3 className="text-base font-semibold text-white">{step.title}</h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">{step.body}</p>
+          <div
+            key={step.n}
+            className={`p-7 ${i < STEPS.length - 1 ? "border-b border-neutral-200 sm:border-b-0 sm:border-r" : ""}`}
+          >
+            <div className="font-mono text-2xl font-bold text-neutral-300">{step.n}</div>
+            <h3 className="mt-4 text-sm font-bold uppercase tracking-wide text-neutral-950">
+              {step.title}
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-neutral-500">{step.body}</p>
           </div>
         ))}
       </section>
 
-      <footer className="border-t border-white/5 py-6 text-center text-xs text-zinc-600">
+      <footer className="label py-6 text-center normal-case tracking-normal text-neutral-400">
         Rooms are temporary and disappear when everyone leaves. Files are never
         stored on any server.
       </footer>

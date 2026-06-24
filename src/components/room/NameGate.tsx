@@ -20,14 +20,14 @@ export function NameGate({ onSubmit }: { onSubmit: (name: string) => void }) {
 
   return (
     <div className="grid min-h-screen place-items-center px-5">
-      <div className="card w-full max-w-sm rounded-2xl p-7">
-        <div className="mb-6 flex justify-center">
+      <div className="card w-full max-w-sm rounded-xl p-8">
+        <div className="mb-7 flex justify-center">
           <Logo />
         </div>
-        <h1 className="text-center text-xl font-semibold text-white">
+        <h1 className="text-center text-xl font-bold uppercase tracking-tight text-neutral-950">
           Choose a display name
         </h1>
-        <p className="mt-2 text-center text-sm text-zinc-400">
+        <p className="mt-2 text-center text-sm text-neutral-500">
           Others in the room will see this. It lasts only for this session.
         </p>
         <form onSubmit={submit} className="mt-6 space-y-3">
@@ -36,9 +36,9 @@ export function NameGate({ onSubmit }: { onSubmit: (name: string) => void }) {
             value={name}
             onChange={(e) => setName(e.target.value)}
             maxLength={40}
-            className="h-11 w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 text-center text-sm text-white placeholder:text-zinc-500 focus:border-brand-400/50 focus:outline-none focus:ring-2 focus:ring-brand-400/30"
+            className="h-12 w-full rounded-lg border border-neutral-300 bg-white px-4 text-center text-sm text-neutral-900 focus:border-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900/15"
           />
-          <Button type="submit" size="lg" className="w-full" disabled={!name.trim()}>
+          <Button type="submit" size="lg" className="w-full uppercase" disabled={!name.trim()}>
             Enter room
           </Button>
         </form>

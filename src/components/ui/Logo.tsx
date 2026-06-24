@@ -3,13 +3,13 @@ import Link from "next/link";
 export function Logo({ href = "/" }: { href?: string }) {
   return (
     <Link href={href} className="group inline-flex items-center gap-2.5">
-      <span className="relative grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-accent-500 shadow-lg shadow-brand-600/30">
+      <span className="grid h-8 w-8 place-items-center rounded-md bg-neutral-950 text-white">
         <svg
           viewBox="0 0 24 24"
-          className="h-5 w-5 text-white"
+          className="h-4.5 w-4.5"
           fill="none"
           stroke="currentColor"
-          strokeWidth="2.2"
+          strokeWidth="2.4"
           strokeLinecap="round"
           strokeLinejoin="round"
           aria-hidden
@@ -19,8 +19,8 @@ export function Logo({ href = "/" }: { href?: string }) {
           <path d="M5 21h14" />
         </svg>
       </span>
-      <span className="text-lg font-semibold tracking-tight text-white">
-        drop<span className="text-brand-400">zero</span>
+      <span className="text-[17px] font-bold uppercase tracking-tight text-neutral-950">
+        dropzero
       </span>
     </Link>
   );

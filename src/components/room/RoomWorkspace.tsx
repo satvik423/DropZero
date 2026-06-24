@@ -67,16 +67,17 @@ export function RoomWorkspace({ roomId, name }: { roomId: string; name: string }
   const isHost = selfId === hostId;
 
   return (
-    <div className="mx-auto flex h-screen max-w-6xl flex-col overflow-hidden px-5">
-      <header className="flex shrink-0 items-center justify-between gap-4 border-b border-neutral-200 py-4 dark:border-neutral-800">
+    <div className="mx-auto flex min-h-screen max-w-6xl flex-col px-5 lg:h-screen lg:overflow-hidden">
+      <header className="flex shrink-0 items-center justify-between gap-3 border-b border-neutral-200 py-4 dark:border-neutral-800 sm:gap-4">
         <Logo />
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <ThemeToggle />
           <span className="label inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3 py-2 text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
             <span className={`h-1.5 w-1.5 rounded-full ${meta.dot}`} />
-            {meta.label}
-            <span className="text-neutral-300 dark:text-neutral-600">·</span>
-            {readyCount} connected
+            <span className="hidden sm:inline">{meta.label}</span>
+            <span className="hidden text-neutral-300 dark:text-neutral-600 sm:inline">·</span>
+            {readyCount}
+            <span className="hidden sm:inline">&nbsp;connected</span>
           </span>
           <Button variant="danger" size="sm" className="uppercase" onClick={() => router.push("/")}>
             Leave
@@ -84,7 +85,7 @@ export function RoomWorkspace({ roomId, name }: { roomId: string; name: string }
         </div>
       </header>
 
-      <div className="grid min-h-0 flex-1 gap-5 overflow-y-auto py-6 lg:grid-cols-[340px_1fr] lg:overflow-visible">
+      <div className="grid flex-1 gap-5 py-6 lg:min-h-0 lg:grid-cols-[340px_1fr] lg:overflow-hidden">
         <aside className="min-h-0 lg:overflow-hidden">
           <SharePanel
             roomId={roomId}

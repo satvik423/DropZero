@@ -25,7 +25,7 @@ export function SharePanel({
   onRemove: (id: string) => void;
 }) {
   return (
-    <div className="flex h-full flex-col gap-5">
+    <div className="flex flex-col gap-5 lg:h-full">
       <section className="card shrink-0 rounded-xl p-5">
         <h2 className="label text-neutral-950 dark:text-neutral-50">Invite people</h2>
         <p className="mt-2 text-xs text-neutral-500 dark:text-neutral-400">
@@ -54,7 +54,7 @@ export function SharePanel({
         </div>
       </section>
 
-      <section className="card flex min-h-0 flex-1 flex-col rounded-xl p-5">
+      <section className="card flex flex-col rounded-xl p-5 lg:min-h-0 lg:flex-1">
         <div className="flex shrink-0 items-center justify-between">
           <h2 className="label text-neutral-950 dark:text-neutral-50">Participants</h2>
           <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-xs font-medium text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">
@@ -62,7 +62,7 @@ export function SharePanel({
           </span>
         </div>
 
-        <ul className="mt-3 min-h-0 flex-1 space-y-1.5 overflow-y-auto pr-1">
+        <ul className="mt-3 max-h-72 space-y-1.5 overflow-y-auto pr-1 lg:max-h-none lg:min-h-0 lg:flex-1">
           <ParticipantRow name={selfName} you ready isHostBadge={selfId === hostId} />
           {peers.map((p) => (
             <ParticipantRow

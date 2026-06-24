@@ -45,9 +45,9 @@ export function TransferPanel({
   const totalStaged = staged.reduce((sum, f) => sum + f.size, 0);
 
   return (
-    <div className="flex h-full flex-col gap-5">
+    <div className="flex flex-col gap-5 lg:h-full">
       {/* Drop zone */}
-      <section className="card flex min-h-0 flex-1 flex-col rounded-xl p-5">
+      <section className="card flex flex-col rounded-xl p-5 lg:min-h-0 lg:flex-1">
         {staged.length === 0 ? (
           <DropZone
             square={false}
@@ -58,8 +58,8 @@ export function TransferPanel({
           />
         ) : (
           <>
-            {/* Square drop panel on the left, staged file list filling the right */}
-            <div className="flex min-h-0 flex-1 gap-4">
+            {/* Square drop panel beside the staged file list (stacks on mobile) */}
+            <div className="flex flex-col gap-3 lg:min-h-0 lg:flex-1 lg:flex-row lg:gap-4">
               <DropZone
                 square
                 dragging={dragging}
@@ -67,14 +67,14 @@ export function TransferPanel({
                 addFiles={addFiles}
                 inputRef={inputRef}
               />
-              <ul className="min-h-0 flex-1 space-y-1.5 overflow-y-auto pr-1">
+              <ul className="max-h-48 space-y-1.5 overflow-y-auto pr-1 lg:max-h-none lg:min-h-0 lg:flex-1">
                 {staged.map((f, i) => (
                   <li
                     key={`${f.name}-${i}`}
                     className="flex items-center gap-2 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800 px-3 py-2"
                   >
-                    <span className="truncate text-sm text-neutral-800 dark:text-neutral-200">{f.name}</span>
-                    <span className="ml-auto shrink-0 font-mono text-xs text-neutral-400 dark:text-neutral-500">
+                    <span className="min-w-0 flex-1 truncate text-sm text-neutral-800 dark:text-neutral-200">{f.name}</span>
+                    <span className="shrink-0 font-mono text-xs text-neutral-400 dark:text-neutral-500">
                       {formatBytes(f.size)}
                     </span>
                     <button
@@ -129,7 +129,7 @@ function TransferList({
   items: Transfer[];
 }) {
   return (
-    <section className="card flex min-h-0 flex-1 flex-col rounded-xl p-5">
+    <section className="card flex flex-col rounded-xl p-5 lg:min-h-0 lg:flex-1">
       <div className="flex shrink-0 items-center justify-between">
         <h2 className="label text-neutral-950 dark:text-neutral-50">{title}</h2>
         {items.length > 0 && (
@@ -143,7 +143,7 @@ function TransferList({
           {emptyHint}
         </p>
       ) : (
-        <ul className="mt-3 min-h-0 flex-1 space-y-2 overflow-y-auto pr-1">
+        <ul className="mt-3 max-h-56 space-y-2 overflow-y-auto pr-1 lg:max-h-none lg:min-h-0 lg:flex-1">
           {items.map((t) => (
             <TransferRow key={t.id} t={t} />
           ))}
@@ -304,7 +304,9 @@ function DropZone({
       }}
       onClick={() => inputRef.current?.click()}
       className={`flex min-h-0 cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed text-center transition-colors ${
-        square ? "aspect-square h-full shrink-0 px-3 py-3" : "flex-1 px-6 py-6"
+        square
+          ? "min-h-36 w-full shrink-0 px-6 py-6 lg:aspect-square lg:h-full lg:w-auto lg:px-3 lg:py-3"
+          : "min-h-44 flex-1 px-6 py-6 lg:min-h-0"
       } ${
         dragging
           ? "border-neutral-900 bg-neutral-50 dark:border-neutral-100 dark:bg-neutral-800"
@@ -313,19 +315,19 @@ function DropZone({
     >
       <span
         className={`grid place-items-center rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 ${
-          square ? "h-9 w-9" : "h-12 w-12"
+          square ? "h-12 w-12 lg:h-9 lg:w-9" : "h-12 w-12"
         }`}
       >
-        <svg viewBox="0 0 24 24" className={square ? "h-5 w-5" : "h-6 w-6"} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <svg viewBox="0 0 24 24" className={square ? "h-6 w-6 lg:h-5 lg:w-5" : "h-6 w-6"} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
           <path d="M17 8 12 3 7 8" />
           <path d="M12 3v12" />
         </svg>
       </span>
-      <p className={`font-medium text-neutral-900 dark:text-neutral-100 ${square ? "mt-1.5 text-xs leading-tight" : "mt-3 text-sm"}`}>
+      <p className={`font-medium text-neutral-900 dark:text-neutral-100 ${square ? "mt-3 text-sm lg:mt-1.5 lg:text-xs lg:leading-tight" : "mt-3 text-sm"}`}>
         Drop files here or <span className="underline underline-offset-2">browse</span>
       </p>
-      <p className={`label mt-1.5 normal-case tracking-normal text-neutral-400 dark:text-neutral-500 ${square ? "hidden" : ""}`}>
+      <p className={`label mt-1.5 normal-case tracking-normal text-neutral-400 dark:text-neutral-500 ${square ? "lg:hidden" : ""}`}>
         Any type, any size — sent directly
       </p>
       <input

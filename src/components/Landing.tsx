@@ -42,7 +42,7 @@ export function Landing() {
   }
 
   return (
-    <div className="mx-auto flex h-screen max-w-5xl flex-col overflow-hidden px-5">
+    <div className="mx-auto flex min-h-screen max-w-5xl flex-col px-5 lg:h-screen lg:overflow-hidden">
       <header className="flex shrink-0 items-center justify-between border-b border-neutral-200 dark:border-neutral-800 py-4">
         <Logo />
         <div className="flex items-center gap-3">

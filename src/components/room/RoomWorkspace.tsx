@@ -86,7 +86,7 @@ export function RoomWorkspace({ roomId, name }: { roomId: string; name: string }
       </header>
 
       <div className="grid flex-1 gap-5 py-6 lg:min-h-0 lg:grid-cols-[340px_1fr] lg:overflow-hidden">
-        <aside className="min-h-0 lg:overflow-hidden">
+        <aside className="min-h-0 min-w-0 lg:overflow-hidden">
           <SharePanel
             roomId={roomId}
             shareUrl={shareUrl}
@@ -98,7 +98,7 @@ export function RoomWorkspace({ roomId, name }: { roomId: string; name: string }
             onRemove={removePeer}
           />
         </aside>
-        <main className="min-h-0 lg:overflow-hidden">
+        <main className="min-h-0 min-w-0 lg:overflow-hidden">
           <TransferPanel peers={peers} transfers={transfers} onSend={sendFiles} />
         </main>
       </div>

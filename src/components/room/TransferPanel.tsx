@@ -190,7 +190,7 @@ function TargetSelect({
         className="flex h-10 w-full items-center gap-2 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 pl-2 pr-2.5 text-sm text-neutral-800 dark:text-neutral-200 transition-colors hover:border-neutral-400 dark:hover:border-neutral-600 focus:border-neutral-900 dark:focus:border-neutral-100 focus:outline-none"
       >
         {selectedPeer ? <Avatar name={selectedPeer.name} /> : <GroupGlyph />}
-        <span className="flex-1 truncate text-left">
+        <span className="min-w-0 flex-1 truncate text-left">
           {selectedPeer ? selectedPeer.name : "Everyone"}
         </span>
         {!selectedPeer && (
@@ -216,13 +216,13 @@ function TargetSelect({
         <ul className="absolute bottom-full left-0 z-20 mb-1.5 max-h-44 w-full overflow-y-auto rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-1 shadow-lg">
           <TargetOption active={target === "all"} onClick={() => choose("all")}>
             <GroupGlyph />
-            <span className="flex-1 truncate">Everyone</span>
-            <span className="text-xs text-neutral-400 dark:text-neutral-500">{readyPeers.length}</span>
+            <span className="min-w-0 flex-1 truncate">Everyone</span>
+            <span className="shrink-0 text-xs text-neutral-400 dark:text-neutral-500">{readyPeers.length}</span>
           </TargetOption>
           {readyPeers.map((p) => (
             <TargetOption key={p.id} active={target === p.id} onClick={() => choose(p.id)}>
               <Avatar name={p.name} />
-              <span className="flex-1 truncate">{p.name}</span>
+              <span className="min-w-0 flex-1 truncate">{p.name}</span>
               <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500" title="Connected" />
             </TargetOption>
           ))}

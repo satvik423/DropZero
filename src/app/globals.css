@@ -1,7 +1,13 @@
 @import "tailwindcss";
 
+/* Class-based dark mode — toggled by adding `.dark` to <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   color-scheme: light;
+}
+.dark {
+  color-scheme: dark;
 }
 
 html,
@@ -15,6 +21,10 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
+.dark body {
+  background: #0a0a0a;
+  color: #fafafa;
+}
 
 /* Uppercase micro-label used throughout (brutalist-minimal motif) */
 .label {
@@ -25,11 +35,18 @@ body {
   font-weight: 600;
   color: #71717a;
 }
+.dark .label {
+  color: #a1a1aa;
+}
 
 /* Flat bordered surface — no shadow, just a hairline */
 .card {
   background: #ffffff;
   border: 1px solid #e4e4e7;
+}
+.dark .card {
+  background: #141414;
+  border-color: #272727;
 }
 
 /* Faint dotted backdrop for the hero, very subtle */
@@ -37,11 +54,17 @@ body {
   background-image: radial-gradient(#e4e4e7 1px, transparent 1px);
   background-size: 22px 22px;
 }
+.dark .bg-dots {
+  background-image: radial-gradient(#262626 1px, transparent 1px);
+}
 
-/* Light, slim scrollbars */
+/* Slim scrollbars */
 * {
   scrollbar-width: thin;
   scrollbar-color: #d4d4d8 transparent;
+}
+.dark * {
+  scrollbar-color: #3f3f46 transparent;
 }
 *::-webkit-scrollbar {
   width: 8px;
@@ -50,4 +73,7 @@ body {
 *::-webkit-scrollbar-thumb {
   background: #d4d4d8;
   border-radius: 9999px;
+}
+.dark *::-webkit-scrollbar-thumb {
+  background: #3f3f46;
 }

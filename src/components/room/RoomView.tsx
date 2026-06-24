@@ -25,8 +25,8 @@ export function RoomView({ roomId }: { roomId: string }) {
     return (
       <div className="grid min-h-screen place-items-center px-5 text-center">
         <div>
-          <p className="text-neutral-600">That room link looks invalid.</p>
-          <Link href="/" className="mt-3 inline-block font-medium text-neutral-950 underline underline-offset-2 hover:text-neutral-700">
+          <p className="text-neutral-600 dark:text-neutral-300">That room link looks invalid.</p>
+          <Link href="/" className="mt-3 inline-block font-medium text-neutral-950 dark:text-neutral-50 underline underline-offset-2 hover:text-neutral-700">
             Go home
           </Link>
         </div>

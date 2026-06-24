@@ -46,6 +46,8 @@ export class RoomConnection {
   private peers = new Map<string, Peer>();
   private transfers = new Map<string, Transfer>();
   private status: ConnectionStatus = "connecting";
+  private hostId = "";
+  private removed = false;
   private flushScheduled = false;
 
   constructor(
@@ -86,6 +88,11 @@ export class RoomConnection {
     this.emit();
   }
 
+  /** Host-only: ask the server to remove a peer from the room. */
+  removePeer(id: string) {
+    this.signalSend({ type: "remove-peer", id });
+  }
+
   // ---- signaling ----------------------------------------------------------
 
   private signalSend(payload: unknown) {
@@ -99,11 +106,23 @@ export class RoomConnection {
   private async handleSignal(msg: any) {
     switch (msg.type) {
       case "welcome": {
+        this.hostId = msg.hostId;
         // Connect to everyone already in the room. Deterministic initiator rule
         // (lower id offers) avoids both sides offering at once ("glare").
         for (const p of msg.peers as { id: string; name: string }[]) {
           this.createPeer(p.id, p.name, this.selfId < p.id);
         }
+        this.emit();
+        break;
+      }
+      case "host-changed": {
+        this.hostId = msg.hostId;
+        this.emit();
+        break;
+      }
+      case "removed": {
+        this.removed = true;
+        this.close();
         this.emit();
         break;
       }
@@ -357,6 +376,8 @@ export class RoomConnection {
       selfId: this.selfId,
       selfName: this.selfName,
       roomId: this.roomId,
+      hostId: this.hostId,
+      removed: this.removed,
       peers,
       transfers,
     };

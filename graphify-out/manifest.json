@@ -5,13 +5,143 @@
     "semantic_hash": "87f0d903477984d0587a02f8fe185263"
   },
   "/home/demonlord/DEV/test/dropzero/CLAUDE.md": {
-    "mtime": 1782302635.5917506,
-    "ast_hash": "f76c9bb14389dd578de07d806d6a9374",
-    "semantic_hash": "f76c9bb14389dd578de07d806d6a9374"
+    "mtime": 1782303829.7301052,
+    "ast_hash": "7f9c3516c6b8130d9a0c60038ac8f509",
+    "semantic_hash": ""
   },
   "/home/demonlord/DEV/test/dropzero/README.md": {
     "mtime": 1782302511.8954856,
     "ast_hash": "1436b9fd21cf2c134362da6ad6b359cc",
     "semantic_hash": "1436b9fd21cf2c134362da6ad6b359cc"
+  },
+  "/home/demonlord/DEV/test/dropzero/next.config.mjs": {
+    "mtime": 1782303336.5793793,
+    "ast_hash": "9430769833db8646880c5198dc80c450",
+    "semantic_hash": ""
+  },
+  "/home/demonlord/DEV/test/dropzero/package.json": {
+    "mtime": 1782303328.4593067,
+    "ast_hash": "1c170d904f0afb780f575786282b19b4",
+    "semantic_hash": ""
+  },
+  "/home/demonlord/DEV/test/dropzero/tsconfig.json": {
+    "mtime": 1782303333.513976,
+    "ast_hash": "299aebd41784bfffdc7c9b008f212ded",
+    "semantic_hash": ""
+  },
+  "/home/demonlord/DEV/test/dropzero/postcss.config.mjs": {
+    "mtime": 1782303339.862809,
+    "ast_hash": "239f3ebf717465dc636818a1a619398d",
+    "semantic_hash": ""
+  },
+  "/home/demonlord/DEV/test/dropzero/next-env.d.ts": {
+    "mtime": 1782303674.970672,
+    "ast_hash": "ba64ff7d54714a8f64db89b1003207d8",
+    "semantic_hash": ""
+  },
+  "/home/demonlord/DEV/test/dropzero/server.ts": {
+    "mtime": 1782316536.491155,
+    "ast_hash": "04c6a9cd69b2785be1d4b6b75a56ae35",
+    "semantic_hash": ""
+  },
+  "/home/demonlord/DEV/test/dropzero/src/components/Landing.tsx": {
+    "mtime": 1782317147.4690554,
+    "ast_hash": "1a2b741c09396ea72d422c45e3a89c6d",
+    "semantic_hash": ""
+  },
+  "/home/demonlord/DEV/test/dropzero/src/components/ui/QrImage.tsx": {
+    "mtime": 1782309562.9620693,
+    "ast_hash": "0e22f9eddd3ca7dd58085e6fa57e0ca8",
+    "semantic_hash": ""
+  },
+  "/home/demonlord/DEV/test/dropzero/src/components/ui/Logo.tsx": {
+    "mtime": 1782317067.9065766,
+    "ast_hash": "1119a43e17d7bedbe894d2e4be22b28d",
+    "semantic_hash": ""
+  },
+  "/home/demonlord/DEV/test/dropzero/src/components/ui/CopyButton.tsx": {
+    "mtime": 1782303476.805789,
+    "ast_hash": "371047c16f0ab9be33ce34f2f3f7da5e",
+    "semantic_hash": ""
+  },
+  "/home/demonlord/DEV/test/dropzero/src/components/ui/ProgressBar.tsx": {
+    "mtime": 1782317055.7233703,
+    "ast_hash": "c1eb48b80e2b22c4ab6e203004c7c59c",
+    "semantic_hash": ""
+  },
+  "/home/demonlord/DEV/test/dropzero/src/components/ui/Button.tsx": {
+    "mtime": 1782317065.0881677,
+    "ast_hash": "28a6e1b5fe3958a4466d2118b2eef856",
+    "semantic_hash": ""
+  },
+  "/home/demonlord/DEV/test/dropzero/src/components/room/RoomWorkspace.tsx": {
+    "mtime": 1782317051.7316196,
+    "ast_hash": "640097bfa37dde4a66c0ffb8af3ccdf0",
+    "semantic_hash": ""
+  },
+  "/home/demonlord/DEV/test/dropzero/src/components/room/NameGate.tsx": {
+    "mtime": 1782317097.2982872,
+    "ast_hash": "b2cd7000b27fb3aa51e31c77921268a8",
+    "semantic_hash": ""
+  },
+  "/home/demonlord/DEV/test/dropzero/src/components/room/TransferPanel.tsx": {
+    "mtime": 1782317110.2335742,
+    "ast_hash": "9586124fc4de38845a13dd2100443ef9",
+    "semantic_hash": ""
+  },
+  "/home/demonlord/DEV/test/dropzero/src/components/room/SharePanel.tsx": {
+    "mtime": 1782317080.0061185,
+    "ast_hash": "039ec1ea176ad13854aa8593585c833a",
+    "semantic_hash": ""
+  },
+  "/home/demonlord/DEV/test/dropzero/src/components/room/TransferRow.tsx": {
+    "mtime": 1782317070.774638,
+    "ast_hash": "bb51b6886807d6d9a2da02c37f3e1ffa",
+    "semantic_hash": ""
+  },
+  "/home/demonlord/DEV/test/dropzero/src/components/room/RoomView.tsx": {
+    "mtime": 1782317102.2842455,
+    "ast_hash": "17bdbf128047da26ae9e6dc9b547e9a4",
+    "semantic_hash": ""
+  },
+  "/home/demonlord/DEV/test/dropzero/src/app/layout.tsx": {
+    "mtime": 1782316965.2414792,
+    "ast_hash": "7292188c76be9c3384d551379ed6b43c",
+    "semantic_hash": ""
+  },
+  "/home/demonlord/DEV/test/dropzero/src/app/page.tsx": {
+    "mtime": 1782303516.2177641,
+    "ast_hash": "11b3ae7aa86ecbbd9a886d375334a956",
+    "semantic_hash": ""
+  },
+  "/home/demonlord/DEV/test/dropzero/src/app/room/[id]/page.tsx": {
+    "mtime": 1782303521.9583228,
+    "ast_hash": "d748543f75102ea6b3edd6231c645ec7",
+    "semantic_hash": ""
+  },
+  "/home/demonlord/DEV/test/dropzero/src/lib/roomConnection.ts": {
+    "mtime": 1782314542.5325754,
+    "ast_hash": "baafe7cba5c1bc2f9768ee2ed9ded775",
+    "semantic_hash": ""
+  },
+  "/home/demonlord/DEV/test/dropzero/src/lib/useRoom.ts": {
+    "mtime": 1782314551.9756525,
+    "ast_hash": "094104d030fa4007c82ca8ac8962b9af",
+    "semantic_hash": ""
+  },
+  "/home/demonlord/DEV/test/dropzero/src/lib/types.ts": {
+    "mtime": 1782314522.109416,
+    "ast_hash": "8839a48f3d197cb6db9c0e04fa00be38",
+    "semantic_hash": ""
+  },
+  "/home/demonlord/DEV/test/dropzero/src/lib/utils.ts": {
+    "mtime": 1782303385.3935282,
+    "ast_hash": "fd1396cd0dedf63b72a96e905a1b8d64",
+    "semantic_hash": ""
+  },
+  "/home/demonlord/DEV/test/dropzero/src/components/ui/ThemeToggle.tsx": {
+    "mtime": 1782316976.511172,
+    "ast_hash": "fcae22d5b31bd6e5b67b0ea108ed70ad",
+    "semantic_hash": ""
   }
 }

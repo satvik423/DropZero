@@ -31,6 +31,10 @@ export type RoomState = {
   selfId: string;
   selfName: string;
   roomId: string;
+  /** id of the room host (the only peer allowed to remove others) */
+  hostId: string;
+  /** true once this peer has been removed from the room by the host */
+  removed: boolean;
   peers: PeerInfo[];
   transfers: Transfer[];
 };

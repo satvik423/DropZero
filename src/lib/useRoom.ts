@@ -12,6 +12,8 @@ export function useRoom(roomId: string, name: string) {
     selfId: "",
     selfName: name,
     roomId,
+    hostId: "",
+    removed: false,
     peers: [],
     transfers: [],
   }));
@@ -38,5 +40,9 @@ export function useRoom(roomId: string, name: string) {
     connRef.current?.rename(next);
   }, []);
 
-  return { ...state, sendFiles, rename };
+  const removePeer = useCallback((id: string) => {
+    connRef.current?.removePeer(id);
+  }, []);
+
+  return { ...state, sendFiles, rename, removePeer };
 }
